@@ -288,6 +288,8 @@
       let sending = false;
       let inflight = null;
       cleanups.push(() => inflight && inflight.abort());
+      // O SSR entrega o botão desativado: só envia quando o script está pronto.
+      if (submitBtn) submitBtn.disabled = false;
 
       const rules = {
         nome: (v) => (v.trim().length < 3 ? "Informe seu nome completo." : ""),
@@ -381,7 +383,7 @@
             say(
               data.demo
                 ? "Solicitação recebida em modo demonstração — nenhum dado foi enviado nem salvo."
-                : "Solicitação enviada! Entraremos em contato em breve.",
+                : "Mensagem de teste recebida. A clínica é fictícia: ninguém entrará em contato e nada foi agendado.",
               false,
             );
             form.reset();
@@ -397,10 +399,10 @@
             if (first) first.focus();
             say("Revise os campos destacados e tente novamente.", true);
           } else {
-            say("Não foi possível enviar agora. Tente novamente ou fale pelo WhatsApp.", true);
+            say("Não foi possível enviar agora. Tente novamente.", true);
           }
         } catch {
-          say("Não foi possível enviar agora. Tente novamente ou fale pelo WhatsApp.", true);
+          say("Não foi possível enviar agora. Tente novamente.", true);
         } finally {
           clearTimeout(timeout);
           inflight = null;

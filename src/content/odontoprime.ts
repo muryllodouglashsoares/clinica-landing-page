@@ -1,15 +1,11 @@
 /**
  * Fonte única de dados da landing page OdontoPrime (projeto fictício de portfólio).
  *
- * Essas listas são renderizadas no servidor (SSR) por `renderSections()` e também
- * alimentam o JSON-LD (FAQPage) — assim o conteúdo visível e os dados estruturados
- * nunca divergem. O `public/odontoprime/js/script.js` apenas adiciona interações.
+ * Essas listas são renderizadas no servidor (SSR) por `renderSections()` . O `public/odontoprime/js/script.js` apenas adiciona interações.
  */
 
 export const SITE_URL = "https://clinica-landing-page.muryllodouglash-soares.workers.dev";
-export const PHONE_DISPLAY = "(11) 3000-1000";
-export const PHONE_TEL = "+551130001000";
-export const WHATSAPP_URL = "https://wa.me/5511930001000";
+export const PHONE_DISPLAY = "(00) 0000-0000";
 export const HERO_IMAGE =
   "https://images.unsplash.com/photo-1489278353717-f64c6ee8a4d2?w=800&h=900&fit=crop&auto=format";
 export const OG_IMAGE =
@@ -32,11 +28,11 @@ export const FAQS: readonly Pair[] = [
   ],
   [
     "O clareamento dental faz mal aos dentes?",
-    "Não. Quando realizado por profissionais com produtos regulamentados, o clareamento é seguro e não danifica o esmalte dental.",
+    "Pode causar sensibilidade e nem todos têm indicação. Só um dentista, após avaliação, pode orientar.",
   ],
   [
     "Como é feito o agendamento de consultas?",
-    "Você pode agendar pelo formulário do site, pelo WhatsApp ou por telefone. Confirmamos o horário em até 1 hora útil.",
+    "Não é possível agendar: a clínica é fictícia e o formulário serve apenas para demonstração.",
   ],
   [
     "Atendem crianças? A partir de que idade?",
@@ -76,7 +72,7 @@ const BENEFITS: readonly (readonly [string, string, string])[] = [
   [
     "🎓",
     "Equipe Especializada",
-    "Mais de 12 especialistas altamente qualificados com formação nacional e internacional reconhecida.",
+    "Quatro personagens criados para demonstrar a apresentação de uma equipe.",
   ],
   [
     "📋",
@@ -101,11 +97,7 @@ const TIMELINE: readonly (readonly [string, string, string])[] = [
     "Inovação digital",
     "Implementamos scanner intraoral 3D, planejamento digital e protocolo de sedação consciente.",
   ],
-  [
-    "2024",
-    "Referência premium",
-    "Reconhecida como uma das clínicas de maior prestígio do estado, com +5.000 sorrisos transformados.",
-  ],
+  ["2024", "Referência premium", "Marco fictício da história criada para este projeto."],
 ];
 
 const SERVICES: readonly (readonly [string, string, string, string])[] = [
@@ -124,7 +116,7 @@ const SERVICES: readonly (readonly [string, string, string, string])[] = [
   [
     "💡",
     "Clareamento",
-    "Clareamento dental de consultório com tecnologia LED/laser para resultados até 8 tons mais claros em uma sessão.",
+    "Clareamento dental de consultório com tecnologia LED/laser , com resultado que varia de pessoa para pessoa.",
     "",
   ],
   [
@@ -163,7 +155,7 @@ const FEATURES: readonly (readonly [string, string, string])[] = [
   [
     "🧠",
     "Diagnóstico 3D preciso",
-    "Tomografia computadorizada cone-beam para planejamento cirúrgico e implantológico com 0,1mm de precisão.",
+    "Tomografia computadorizada cone-beam para planejamento cirúrgico e implantológico em três dimensões.",
   ],
   [
     "📡",
@@ -223,7 +215,7 @@ const TESTIMONIALS: readonly (readonly [string, string, string, string])[] = [
     "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=80&h=80&fit=crop&auto=format",
   ],
   [
-    "Tinha muito medo de fazer implante, mas a equipe da OdontoPrime me deixou tranquilo desde o primeiro momento. O procedimento foi sem dor e o resultado final é impecável. Recomendo demais!",
+    "Tinha muito medo de fazer implante, mas a equipe da OdontoPrime me deixou tranquilo desde o primeiro momento. O procedimento foi tranquilo e o resultado final é impecável. Recomendo demais!",
     "Carlos Eduardo",
     "Implante Dentário",
     "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&auto=format",
@@ -241,7 +233,7 @@ const TESTIMONIALS: readonly (readonly [string, string, string, string])[] = [
     "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&auto=format",
   ],
   [
-    "Sempre tive fobia de dentista, mas aqui foi completamente diferente. O Dr. Bruno explicou cada passo, não senti dor nenhuma e ainda me ligaram depois para saber como eu estava.",
+    "Sempre tive fobia de dentista, mas aqui foi completamente diferente. O Dr. Bruno explicou cada passo, me senti à vontade e ainda me ligaram depois para saber como eu estava.",
     "Fernanda Costa",
     "Tratamento de Canal",
     "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=80&h=80&fit=crop&auto=format",
@@ -266,28 +258,28 @@ const TEAM: readonly (readonly [string, string, string, string, string])[] = [
     "Dr. Rafael Mendes",
     "Diretor Clínico",
     "Implantodontia & Cirurgia",
-    "CRO-SP 34.521",
+    "Registro fictício",
     "https://images.unsplash.com/photo-1588776813941-dcf9c55e84d2?w=400&h=500&fit=crop&auto=format",
   ],
   [
     "Dra. Carolina Lima",
     "Especialista",
     "Ortodontia & Estética",
-    "CRO-SP 41.087",
+    "Registro fictício",
     "https://images.unsplash.com/photo-1683349370055-7eba66a404c6?w=400&h=500&fit=crop&auto=format",
   ],
   [
     "Dr. André Santos",
     "Especialista",
     "Endodontia & Periodontia",
-    "CRO-SP 29.340",
+    "Registro fictício",
     "https://images.unsplash.com/photo-1645066928295-2506defde470?w=400&h=500&fit=crop&auto=format",
   ],
   [
     "Dr. Bruno Oliveira",
     "Especialista",
     "Odontopediatria",
-    "CRO-SP 52.019",
+    "Registro fictício",
     "https://images.unsplash.com/photo-1758691463582-11aea602cd4a?w=400&h=500&fit=crop&auto=format",
   ],
 ];
@@ -365,32 +357,18 @@ export function buildJsonLd() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Dentist",
-        "@id": `${SITE_URL}/#clinica`,
-        name: "OdontoPrime",
-        description:
-          "Clínica odontológica premium com tecnologia digital, atendimento humanizado e mais de 5.000 sorrisos transformados.",
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#site`,
+        name: "OdontoPrime (projeto conceitual)",
         url: `${SITE_URL}/`,
-        telephone: "+55-11-3000-1000",
-        email: "contato@odontoprime.com.br",
-        priceRange: "$$$",
-        image: OG_IMAGE,
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: "Av. Paulista, 1000",
-          addressLocality: "São Paulo",
-          addressRegion: "SP",
-          addressCountry: "BR",
-        },
-        sameAs: [WHATSAPP_URL],
+        inLanguage: "pt-BR",
       },
       {
-        "@type": "FAQPage",
-        mainEntity: FAQS.map(([question, answer]) => ({
-          "@type": "Question",
-          name: question,
-          acceptedAnswer: { "@type": "Answer", text: answer },
-        })),
+        "@type": "WebPage",
+        url: `${SITE_URL}/`,
+        name: "OdontoPrime — landing page conceitual",
+        description: "Projeto de portfólio: a clínica, as pessoas e os números são fictícios.",
+        isPartOf: { "@id": `${SITE_URL}/#site` },
       },
     ],
   };

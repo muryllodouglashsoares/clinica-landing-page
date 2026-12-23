@@ -320,7 +320,7 @@ button {
   backdrop-filter: blur(14px);
   border-top: 1px solid var(--line);
 }
-.nav__mobile a {
+.nav__mobile a:not(.btn) {
   padding: 12px 4px;
   font-weight: 600;
   color: var(--body);
@@ -329,6 +329,7 @@ button {
   align-items: center;
 }
 .nav__mobile .btn {
+  min-height: 44px;
   margin-top: 8px;
 }
 
@@ -1711,4 +1712,28 @@ html:not(.js) .faq__a {
   .nav__actions > .btn {
     display: none;
   }
+}
+
+/* ============ Aviso de contato fictício (funciona sem JavaScript) ============ */
+.ficticio {
+  display: none;
+  position: fixed;
+  inset: auto 16px 90px;
+  z-index: 80;
+  max-width: 420px;
+  margin-inline: auto;
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  background: var(--navy-900);
+  color: #fff;
+  box-shadow: var(--shadow-lg);
+}
+.ficticio:target {
+  display: block;
+}
+.ficticio a {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--gold-soft);
+  font-weight: 700;
 }

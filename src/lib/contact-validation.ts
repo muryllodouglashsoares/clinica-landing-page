@@ -40,7 +40,12 @@ export function validateContact(input: unknown): ContactResult {
     errors.nome = "Informe seu nome completo.";
   }
   const digits = data.telefone.replace(/\D/g, "");
-  if (digits.length < 10 || digits.length > 11 || data.telefone.length > CONTACT_LIMITS.telefone) {
+  if (
+    !/^[\d\s()+.-]+$/.test(data.telefone) ||
+    digits.length < 10 ||
+    digits.length > 11 ||
+    data.telefone.length > CONTACT_LIMITS.telefone
+  ) {
     errors.telefone = "Informe um telefone válido com DDD.";
   }
   if (!EMAIL_RE.test(data.email) || data.email.length > CONTACT_LIMITS.email) {
@@ -53,4 +58,10 @@ export function validateContact(input: unknown): ContactResult {
   if (Object.keys(errors).length > 0) return { ok: false, errors };
   // Campo-isca (honeypot): humanos não o veem; bots costumam preenchê-lo.
   return { ok: true, data, spam: clean(raw.website).length > 0 };
+}
+
+/** Impede que o texto do visitante seja interpretado como fórmula na planilha. */
+export function toSheetSafe(data: ContactPayload): ContactPayload {
+  const safe = (v: string) => (/^[=+\-@]/.test(v) ? `'${v}` : v);
+  return { ...data, nome: safe(data.nome), email: safe(data.email), mensagem: safe(data.mensagem) };
 }

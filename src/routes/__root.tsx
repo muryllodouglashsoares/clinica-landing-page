@@ -77,11 +77,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "OdontoPrime — Clínica Odontológica Premium em São Paulo" },
+      { title: "OdontoPrime — Projeto conceitual de clínica odontológica" },
       {
         name: "description",
-        content:
-          "Clínica odontológica premium com tecnologia digital, atendimento humanizado e +5.000 sorrisos transformados.",
+        content: "Landing page de portfólio de uma clínica odontológica fictícia.",
       },
       { name: "theme-color", content: "#0d1526" },
       { property: "og:type", content: "website" },

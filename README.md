@@ -61,7 +61,7 @@ Landing page pixel-perfect construída a partir de um design de referência para
 
 - [x] Landing page completa (serviços, equipe, depoimentos, FAQ) renderizada via SSR
 - [x] Formulário de contato funcional, integrado a um webhook real (Make.com → Google Sheets), com modo demonstração automático caso `CONTACT_WEBHOOK_URL` não esteja configurada
-- [x] Dados estruturados (JSON-LD) para `Dentist` e `FAQPage`
+- [x] Dados estruturados (JSON-LD) para `WebSite` e `WebPage`
 - [x] `sitemap.xml`, `robots.txt` e `manifest.json` (PWA) com ícones
 
 ## Tecnologias
@@ -81,7 +81,7 @@ Landing page pixel-perfect construída a partir de um design de referência para
 
 ## Design e UX
 
-O conteúdo da landing page (serviços, equipe, depoimentos, FAQ…) vem de uma fonte única de dados (`src/content/odontoprime.ts`) e é renderizado no servidor, inclusive o JSON-LD do FAQ. O `public/odontoprime/js/script.js` só adiciona interações (menu, slider, antes/depois, FAQ, formulário).
+O conteúdo da landing page (serviços, equipe, depoimentos, FAQ…) vem de uma fonte única de dados (`src/content/odontoprime.ts`) e é renderizado no servidor. O `public/odontoprime/js/script.js` só adiciona interações (menu, slider, antes/depois, FAQ, formulário).
 
 ## Como executar
 
@@ -132,7 +132,7 @@ O navegador envia o formulário (JSON) para `POST /api/contact` (`src/routes/api
 
 ## SEO
 
-- Dados estruturados (JSON-LD) para `Dentist` e `FAQPage` em `src/routes/index.tsx`
+- Dados estruturados (JSON-LD) para `WebSite` e `WebPage` em `src/routes/index.tsx`
 - `public/sitemap.xml` e `public/robots.txt` (apontando para `/sitemap.xml`)
 - `public/manifest.json` + ícones para instalação como PWA
 
