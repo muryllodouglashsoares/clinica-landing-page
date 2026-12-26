@@ -1,5 +1,5 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--paper:#f3f0e8;--ink:#152521;--soft:#4c5a55;--accent:#a4472a;--sage:#dde3da;--line:#bcc2b7;--serif:Newsreader,Georgia,serif}
+:root{--paper:#f3f0e8;--ink:#152521;--soft:#4c5a55;--accent:#7a5a0a;--gold:#e5a826;--sage:#dde3da;--line:#bcc2b7;--serif:Newsreader,Georgia,serif}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 "Instrument Sans",system-ui,sans-serif}
 [hidden]{display:none!important}
@@ -56,7 +56,7 @@ html:not(.js) .slider{overflow-x:auto}
 .slider__track{display:flex;touch-action:pan-y;transition:transform .35s}
 .quote{flex:0 0 100%}
 .quote__inner{max-width:58rem;padding-right:1rem}
-.stars{color:#e59a6f;letter-spacing:.2em}
+.stars{color:#f2c14e;letter-spacing:.2em}
 .quote p{font:400 clamp(1.5rem,3vw,2.4rem)/1.35 var(--serif);margin:1rem 0 2rem}
 .quote__author{display:flex;align-items:center;gap:1rem}
 .quote__author img{width:56px;height:56px;border-radius:50%;object-fit:cover}
@@ -98,10 +98,10 @@ html:not(.js) .slider{overflow-x:auto}
 
 /* ---------- Movimento ---------- */
 :root{--ease:cubic-bezier(.2,.7,.2,1)}
-.progress{position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left}
+.progress{position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left}
 .nav{transition:box-shadow .3s,border-color .3s}
 .nav.is-stuck{box-shadow:0 8px 24px -18px rgba(21,37,33,.6);border-color:transparent}
-.nav__links a{padding-block:4px;background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 2px no-repeat;transition:background-size .3s var(--ease),color .2s}
+.nav__links a{padding-block:4px;background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 2px no-repeat;transition:background-size .3s var(--ease),color .2s}
 .nav__links a:hover,.nav__mobile a:hover{text-decoration:none;color:var(--accent)}
 .nav__links a:hover,.nav__links a[aria-current]{background-size:100% 2px}
 .nav__mobile a[aria-current]{color:var(--accent)}
@@ -159,7 +159,7 @@ html:not(.js) .slider{overflow-x:auto}
 .js .is-open .faq__a{opacity:1}
 
 .field input,.field textarea{transition:border-color .2s,box-shadow .2s,background-color .2s}
-.field input:focus,.field textarea:focus{background:#fbfaf6;border-color:var(--ink);box-shadow:0 0 0 4px rgba(164,71,42,.22)}
+.field input:focus,.field textarea:focus{background:#fbfaf6;border-color:var(--ink);box-shadow:0 0 0 4px rgba(229,168,38,.4)}
 .has-error .error{animation:rise .25s var(--ease)}
 .form-note:not(:empty){border-left:3px solid currentColor;padding-left:.75rem;animation:rise .35s var(--ease)}
 #contactForm[aria-busy=true] .btn::after{content:"";display:inline-block;width:.9em;height:.9em;margin-left:.6rem;vertical-align:-.1em;border:2px solid;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
