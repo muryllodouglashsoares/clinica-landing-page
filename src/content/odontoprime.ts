@@ -5,7 +5,6 @@
  */
 
 export const SITE_URL = "https://clinica-landing-page.muryllodouglash-soares.workers.dev";
-export const PHONE_DISPLAY = "(00) 0000-0000";
 export const HERO_IMAGE =
   "https://images.unsplash.com/photo-1489278353717-f64c6ee8a4d2?w=800&h=900&fit=crop&auto=format";
 export const OG_IMAGE =
@@ -15,196 +14,86 @@ type Pair = readonly [string, string];
 
 export const FAQS: readonly Pair[] = [
   [
-    "A avaliação inicial é gratuita?",
-    "Sim! A primeira consulta de avaliação é completamente gratuita. Nela realizamos exame clínico, analisamos suas necessidades e apresentamos o plano de tratamento personalizado.",
+    "A OdontoPrime existe?",
+    "Não. É uma clínica fictícia criada para um projeto de portfólio. Não há endereço, telefone nem atendimento.",
   ],
   [
-    "Vocês atendem planos odontológicos?",
-    "Atendemos os principais convênios odontológicos do mercado. Entre em contato para confirmar a cobertura do seu plano e os procedimentos incluídos.",
+    "Posso marcar uma consulta por aqui?",
+    "Não. O formulário só demonstra como um contato funcionaria e nenhum horário é reservado.",
   ],
   [
-    "Quanto tempo leva um tratamento com implante?",
-    "Em média de 3 a 6 meses, considerando o período de osseointegração. Em casos selecionados é possível realizar carga imediata, com prótese no mesmo dia.",
+    "Clareamento estraga os dentes?",
+    "Com indicação e acompanhamento de um dentista, costuma ser seguro. Os efeitos mais comuns são sensibilidade temporária e irritação na gengiva.",
   ],
   [
-    "O clareamento dental faz mal aos dentes?",
-    "Pode causar sensibilidade e nem todos têm indicação. Só um dentista, após avaliação, pode orientar.",
+    "Quanto tempo leva um implante?",
+    "Em geral, alguns meses, porque o osso precisa se integrar ao implante antes da coroa definitiva. Quando há enxerto, o prazo pode aumentar.",
   ],
   [
-    "Como é feito o agendamento de consultas?",
-    "Não é possível agendar: a clínica é fictícia e o formulário serve apenas para demonstração.",
+    "Tratamento de canal dói?",
+    "É feito com anestesia local. Algum incômodo nos dias seguintes é comum. Dor forte ou inchaço pedem retorno ao dentista.",
   ],
   [
-    "Atendem crianças? A partir de que idade?",
-    "Sim, nossa equipe de odontopediatria atende a partir do nascimento do primeiro dentinho, por volta dos 6 meses de idade.",
-  ],
-  [
-    "Oferecem financiamento para tratamentos?",
-    "Sim. Trabalhamos com parcelamento em até 18x no cartão e opções de financiamento próprio conforme análise.",
-  ],
-  [
-    "Como é o protocolo de higienização da clínica?",
-    "Seguimos protocolo rigoroso de biossegurança com autoclave classe B, materiais descartáveis e controle certificado de infecção cruzada.",
+    "De quanto em quanto tempo devo ir ao dentista?",
+    "Não existe um intervalo único. O dentista define conforme o risco de cárie e a saúde da gengiva de cada pessoa.",
   ],
 ];
 
-const BENEFITS: readonly (readonly [string, string, string])[] = [
+const SERVICES: readonly (readonly [string, string, string])[] = [
   [
-    "🤝",
-    "Atendimento Humanizado",
-    "Tratamos cada paciente com empatia, atenção e cuidado individualizado, criando um ambiente de confiança mútua.",
-  ],
-  [
-    "💻",
-    "Tecnologia Digital",
-    "Equipamentos de última geração: tomografia 3D, scanner intraoral, laser e materiais biocompatíveis premium.",
-  ],
-  [
-    "✨",
-    "Resultados Naturais",
-    "Estética dental que respeita a harmonia do seu rosto — sorrisos que parecem naturais porque foram planejados assim.",
-  ],
-  [
-    "🛋️",
-    "Ambiente Confortável",
-    "Clínica projetada para proporcionar conforto e relaxamento — porque o cuidado começa na sua chegada.",
-  ],
-  [
-    "🎓",
-    "Equipe Especializada",
-    "Quatro personagens criados para demonstrar a apresentação de uma equipe.",
-  ],
-  [
-    "📋",
-    "Atendimento Personalizado",
-    "Plano de tratamento exclusivo para cada paciente, respeitando suas necessidades, objetivos e orçamento.",
-  ],
-];
-
-const TIMELINE: readonly (readonly [string, string, string])[] = [
-  [
-    "2009",
-    "Fundação",
-    "Abrimos as portas com a missão de democratizar a odontologia de excelência em São Paulo.",
-  ],
-  [
-    "2014",
-    "Expansão",
-    "Ampliamos para 10 consultórios e incorporamos as primeiras tecnologias digitais de ponta.",
-  ],
-  [
-    "2019",
-    "Inovação digital",
-    "Implementamos scanner intraoral 3D, planejamento digital e protocolo de sedação consciente.",
-  ],
-  ["2024", "Referência premium", "Marco fictício da história criada para este projeto."],
-];
-
-const SERVICES: readonly (readonly [string, string, string, string])[] = [
-  [
-    "🦷",
     "Implantes",
-    "Reposição de dentes perdidos com implantes de titânio da mais alta qualidade, com integração natural e durabilidade superior.",
-    "Mais popular",
+    "Um pino, geralmente de titânio, é instalado no osso para sustentar uma coroa ou prótese.",
+    "A indicação depende do osso, da gengiva e da saúde geral, avaliados com exames de imagem.",
   ],
   [
-    "😁",
     "Ortodontia",
-    "Alinhamento dental com aparelhos metálicos, estéticos ou alinhadores transparentes para um sorriso harmonioso.",
-    "",
+    "Aparelhos fixos ou alinhadores removíveis movem os dentes aos poucos.",
+    "Considerada para dentes apinhados, espaços e problemas de mordida.",
   ],
   [
-    "💡",
     "Clareamento",
-    "Clareamento dental de consultório com tecnologia LED/laser , com resultado que varia de pessoa para pessoa.",
-    "",
+    "Géis à base de peróxido clareiam o dente natural. Restaurações e coroas não mudam de cor.",
+    "Cáries e inflamação na gengiva precisam ser tratadas antes.",
   ],
   [
-    "💎",
-    "Lentes de Contato",
-    "Ultra-finas facetas de porcelana que corrigem forma, cor e tamanho sem desgaste excessivo do dente natural.",
-    "Premium",
+    "Lentes de contato dental",
+    "Lâminas finas de cerâmica coladas na frente do dente para ajustar forma e cor.",
+    "Alguns casos exigem desgastar o esmalte, que não se refaz. Vale comparar alternativas.",
   ],
   [
-    "🔧",
     "Próteses",
-    "Próteses fixas e removíveis com estética e funcionalidade, personalizadas em laboratório digital próprio.",
-    "",
+    "Peças fixas ou removíveis que repõem um, vários ou todos os dentes.",
+    "A escolha considera os dentes restantes, o osso, a higiene e o orçamento.",
   ],
   [
-    "🪥",
     "Limpeza",
-    "Profilaxia completa com remoção de tártaro e manchas, polimento e aplicação de flúor para saúde bucal preventiva.",
-    "",
+    "Remove a placa e o tártaro que a escovação não consegue soltar.",
+    "O intervalo varia. Quem tem doença na gengiva costuma voltar mais vezes.",
   ],
   [
-    "🩺",
-    "Tratamento de Canal",
-    "Endodontia com rotação contínua e localizador apical eletrônico — salve seu dente natural com conforto e precisão.",
-    "",
+    "Tratamento de canal",
+    "Retira a polpa inflamada ou infectada, limpa o interior da raiz e o preenche.",
+    "Indicado quando a polpa não se recupera. Permite manter o dente.",
   ],
   [
-    "🧸",
     "Odontopediatria",
-    "Atendimento especial para crianças em ambiente lúdico e acolhedor, com profissionais especializados em pacientes pequenos.",
-    "",
-  ],
-];
-
-const FEATURES: readonly (readonly [string, string, string])[] = [
-  [
-    "🧠",
-    "Diagnóstico 3D preciso",
-    "Tomografia computadorizada cone-beam para planejamento cirúrgico e implantológico em três dimensões.",
-  ],
-  [
-    "📡",
-    "Scanner intraoral digital",
-    "Moldagens digitais sem pasta, com envio instantâneo ao laboratório — mais conforto, mais precisão.",
-  ],
-  [
-    "😌",
-    "Sedação consciente",
-    "Para pacientes ansiosos: sedação com óxido nitroso para um atendimento tranquilo e seguro.",
-  ],
-  [
-    "🏭",
-    "Laboratório próprio digital",
-    "Próteses e restaurações confeccionadas in-house com fresagem CAD/CAM para entrega no mesmo dia.",
-  ],
-  [
-    "🧪",
-    "Protocolo de biossegurança",
-    "Esterilização e descarte certificados, autoclave classe B e controle rigoroso de infecção cruzada.",
-  ],
-  [
-    "📞",
-    "Acompanhamento pós-tratamento",
-    "Protocolo de follow-up dedicado com consultas de controle e canal de atendimento prioritário.",
+    "Acompanha dentes de leite e permanentes e orienta quem cuida da criança.",
+    "A primeira visita é recomendada a partir do primeiro dente, até 1 ano de idade.",
   ],
 ];
 
 const STEPS: readonly Pair[] = [
-  [
-    "Agendamento",
-    "Marque sua consulta pelo site, WhatsApp ou telefone. Escolha o horário que melhor se adapta à sua rotina.",
-  ],
-  [
-    "Avaliação",
-    "Consulta inicial completa com exame clínico, radiografias e diagnóstico digital para mapeamento do seu caso.",
-  ],
-  [
-    "Planejamento",
-    "Elaboração do plano de tratamento personalizado com apresentação visual do resultado esperado e opções financeiras.",
-  ],
-  [
-    "Tratamento",
-    "Execução com técnicas modernas, conforto máximo e acompanhamento em cada etapa do seu tratamento.",
-  ],
-  [
-    "Acompanhamento",
-    "Retornos periódicos, manutenção preventiva e canal exclusivo para dúvidas — porque seu sorriso é um investimento contínuo.",
-  ],
+  ["Conversa", "O motivo da visita, o histórico de saúde e os remédios em uso."],
+  ["Exame", "Avaliação da boca e, quando necessário, exames de imagem."],
+  ["Proposta", "Opções por escrito, com prazos e custos, incluindo a de esperar."],
+  ["Retorno", "Datas de revisão combinadas conforme cada caso."],
+];
+
+const TEAM: readonly Pair[] = [
+  ["Dr. Rafael Mendes", "Implantodontia e cirurgia"],
+  ["Dra. Carolina Lima", "Ortodontia e estética"],
+  ["Dr. André Santos", "Endodontia e periodontia"],
+  ["Dr. Bruno Oliveira", "Odontopediatria"],
 ];
 
 const TESTIMONIALS: readonly (readonly [string, string, string, string])[] = [
@@ -240,54 +129,6 @@ const TESTIMONIALS: readonly (readonly [string, string, string, string])[] = [
   ],
 ];
 
-const BEFORE_AFTER: readonly (readonly [string, string, string])[] = [
-  [
-    "Lentes de Contato Dental",
-    "https://images.unsplash.com/photo-1663182234283-28941e7612da?w=700&h=500&fit=crop&auto=format",
-    "https://images.unsplash.com/photo-1654373535457-383a0a4d00f9?w=700&h=500&fit=crop&auto=format",
-  ],
-  [
-    "Clareamento Dental",
-    "https://images.unsplash.com/photo-1663182234283-28941e7612da?w=700&h=500&fit=crop&auto=format&sat=-80",
-    "https://images.unsplash.com/photo-1489278353717-f64c6ee8a4d2?w=700&h=500&fit=crop&auto=format",
-  ],
-];
-
-const TEAM: readonly (readonly [string, string, string, string, string])[] = [
-  [
-    "Dr. Rafael Mendes",
-    "Diretor Clínico",
-    "Implantodontia & Cirurgia",
-    "Registro fictício",
-    "https://images.unsplash.com/photo-1588776813941-dcf9c55e84d2?w=400&h=500&fit=crop&auto=format",
-  ],
-  [
-    "Dra. Carolina Lima",
-    "Especialista",
-    "Ortodontia & Estética",
-    "Registro fictício",
-    "https://images.unsplash.com/photo-1683349370055-7eba66a404c6?w=400&h=500&fit=crop&auto=format",
-  ],
-  [
-    "Dr. André Santos",
-    "Especialista",
-    "Endodontia & Periodontia",
-    "Registro fictício",
-    "https://images.unsplash.com/photo-1645066928295-2506defde470?w=400&h=500&fit=crop&auto=format",
-  ],
-  [
-    "Dr. Bruno Oliveira",
-    "Especialista",
-    "Odontopediatria",
-    "Registro fictício",
-    "https://images.unsplash.com/photo-1758691463582-11aea602cd4a?w=400&h=500&fit=crop&auto=format",
-  ],
-];
-
-/* ------------------------------------------------------------------ */
-/* Renderização (HTML string, escapada) para as seções dinâmicas        */
-/* ------------------------------------------------------------------ */
-
 const ESCAPES: Record<string, string> = {
   "&": "&amp;",
   "<": "&lt;",
@@ -302,46 +143,20 @@ function stars(label = "Nota 5 de 5") {
 }
 
 export function renderSections() {
-  const benefits = BENEFITS.map(
-    ([ico, title, text]) =>
-      `<article class="card reveal"><div class="card__ico" aria-hidden="true">${ico}</div><h3>${esc(title)}</h3><p>${esc(text)}</p></article>`,
+  const services = SERVICES.map(
+    ([title, text, note]) =>
+      `<li class="treat reveal"><h3>${esc(title)}</h3><div><p>${esc(text)}</p><p class="treat__note">${esc(note)}</p></div></li>`,
   ).join("");
-
-  const timeline = TIMELINE.map(
-    ([year, title, text]) =>
-      `<li class="reveal"><span class="year">${year}</span><h4>${esc(title)}</h4><p>${esc(text)}</p></li>`,
-  ).join("");
-
-  const services = SERVICES.map(([ico, title, text, badge]) => {
-    const badgeHtml = badge
-      ? `<span class="badge${badge === "Premium" ? " badge--gold" : ""}">${esc(badge)}</span>`
-      : "";
-    return `<article class="card card--service reveal">${badgeHtml}<div class="card__ico" aria-hidden="true">${ico}</div><h3>${esc(title)}</h3><p>${esc(text)}</p><a class="card__link" href="#agendar" aria-label="Saiba mais sobre ${esc(title)}">Saiba mais <span aria-hidden="true">→</span></a></article>`;
-  }).join("");
-
-  const features = FEATURES.map(
-    ([ico, title, text]) =>
-      `<article class="feature reveal"><div class="feature__ico" aria-hidden="true">${ico}</div><div><h3>${esc(title)}</h3><p>${esc(text)}</p></div></article>`,
-  ).join("");
-
   const steps = STEPS.map(
-    ([title, text], i) =>
-      `<li class="reveal"><span class="num" aria-hidden="true">${i + 1}</span><h3>${esc(title)}</h3><p>${esc(text)}</p></li>`,
+    ([title, text]) => `<li class="reveal"><h3>${esc(title)}</h3><p>${esc(text)}</p></li>`,
   ).join("");
-
   const team = TEAM.map(
-    ([name, role, area, cro, img]) =>
-      `<article class="member reveal"><div class="member__photo"><img src="${esc(img)}" alt="${esc(name)}" width="400" height="500" loading="lazy" /><span class="member__cro">${esc(cro)}</span></div><div class="member__body"><strong>${esc(name)}</strong><p class="member__role">${esc(role)}</p><small>${esc(area)}</small></div></article>`,
+    ([name, area]) =>
+      `<li class="reveal"><strong>${esc(name)}</strong><span>${esc(area)}</span></li>`,
   ).join("");
-
   const testimonials = TESTIMONIALS.map(
     ([text, name, treatment, img]) =>
       `<article class="quote"><div class="quote__inner">${stars()}<p>“${esc(text)}”</p><div class="quote__author"><img src="${esc(img)}" alt="" width="80" height="80" loading="lazy" /><div><strong>${esc(name)}</strong><small>${esc(treatment)}</small></div></div></div></article>`,
-  ).join("");
-
-  const beforeAfter = BEFORE_AFTER.map(
-    ([caption, before, after]) =>
-      `<article class="ba reveal"><div class="ba__viewport" role="group" aria-label="Comparação antes e depois — ${esc(caption)}"><img class="ba__before" src="${esc(before)}" alt="Antes do tratamento — ${esc(caption)}" width="700" height="500" loading="lazy" /><img class="ba__after" src="${esc(after)}" alt="Depois do tratamento — ${esc(caption)}" width="700" height="500" loading="lazy" /><span class="ba__handle" role="slider" tabindex="0" aria-orientation="horizontal" aria-label="Posição do divisor — ${esc(caption)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% antes, 50% depois"></span><span class="ba__tag ba__tag--left" aria-hidden="true">Antes</span><span class="ba__tag ba__tag--right" aria-hidden="true">Depois</span></div><p class="ba__caption">${esc(caption)}</p></article>`,
   ).join("");
 
   const faq = FAQS.map(
@@ -349,7 +164,7 @@ export function renderSections() {
       `<div class="faq__item"><h3><button type="button" class="faq__q" aria-expanded="false" aria-controls="faq-a-${i}" id="faq-q-${i}">${esc(q)}<span aria-hidden="true">+</span></button></h3><div class="faq__a" id="faq-a-${i}"><p>${esc(a)}</p></div></div>`,
   ).join("");
 
-  return { benefits, timeline, services, features, steps, team, testimonials, beforeAfter, faq };
+  return { services, steps, team, testimonials, faq };
 }
 
 export function buildJsonLd() {

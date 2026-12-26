@@ -104,7 +104,7 @@
 
       $$("img", track).forEach((img) => (img.draggable = false));
 
-      const perView = () => (window.innerWidth >= 900 ? 3 : window.innerWidth >= 640 ? 2 : 1);
+      const perView = () => 1;
       const maxIndex = () => Math.max(0, slides - perView());
 
       const buildDots = () => {
@@ -128,6 +128,10 @@
           if (i === index) d.setAttribute("aria-current", "true");
           else d.removeAttribute("aria-current");
         });
+        Array.from(track.children).forEach((s, i) => {
+          s.classList.toggle("is-current", i === index);
+          s.inert = i !== index;
+        });
         prevBtn.disabled = index <= 0;
         nextBtn.disabled = index >= maxIndex();
       };
@@ -138,6 +142,10 @@
 
       buildDots();
       update();
+      on(track.closest(".slider"), "keydown", (e) => {
+        if (e.key === "ArrowLeft") goTo(index - 1);
+        if (e.key === "ArrowRight") goTo(index + 1);
+      });
       on(prevBtn, "click", () => goTo(index - 1));
       on(nextBtn, "click", () => goTo(index + 1));
       on(window, "resize", () => {
@@ -277,6 +285,41 @@
       on(noticeClose, "click", () => {
         notice.hidden = true;
       });
+    }
+
+    /* ------------ Progresso, voltar ao topo, seção atual ------------ */
+    const bar = $("#progress");
+    const totop = $("#totop");
+    let frame = 0;
+    const paint = () => {
+      frame = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (bar) bar.style.transform = `scaleX(${max > 0 ? Math.min(window.scrollY / max, 1) : 0})`;
+      if (totop) totop.classList.toggle("is-on", window.scrollY > window.innerHeight);
+    };
+    const schedule = () => (frame = frame || requestAnimationFrame(paint));
+    paint();
+    on(window, "scroll", schedule, { passive: true });
+    on(window, "resize", schedule);
+    cleanups.push(() => cancelAnimationFrame(frame));
+
+    if ("IntersectionObserver" in window) {
+      const links = $$(".nav__links a, .nav__mobile a");
+      const spy = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((entry) =>
+            links
+              .filter((a) => a.hash === `#${entry.target.id}`)
+              .forEach((a) =>
+                entry.isIntersecting
+                  ? a.setAttribute("aria-current", "location")
+                  : a.removeAttribute("aria-current"),
+              ),
+          ),
+        { rootMargin: "-40% 0px -55% 0px" },
+      );
+      $$("main section[id]").forEach((s) => spy.observe(s));
+      cleanups.push(() => spy.disconnect());
     }
 
     /* ------------------ Formulário ------------------ */

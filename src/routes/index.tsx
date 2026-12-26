@@ -4,7 +4,6 @@ import { useEffect } from "react";
 import {
   HERO_IMAGE,
   OG_IMAGE,
-  PHONE_DISPLAY,
   SITE_URL,
   buildJsonLd,
   renderSections,
@@ -12,7 +11,7 @@ import {
 
 const TITLE = "OdontoPrime — Projeto conceitual de clínica odontológica";
 const DESCRIPTION =
-  "Landing page de portfólio de uma clínica odontológica fictícia. Pessoas, números e depoimentos são inventados.";
+  "Projeto de portfólio de uma clínica odontológica fictícia, com tratamentos explicados. Sem atendimento real.";
 const SCRIPT_SRC = "/odontoprime/js/script.js";
 
 // Marca o <html> com a classe "js" antes do primeiro paint (as animações de
@@ -37,7 +36,7 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: TITLE },
       { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: "OdontoPrime — Sorrisos que Transformam Vidas" },
+      { property: "og:title", content: "OdontoPrime — clínica odontológica fictícia" },
       {
         property: "og:description",
         content: "Projeto de portfólio: clínica, pessoas e números fictícios.",
@@ -49,7 +48,7 @@ export const Route = createFileRoute("/")({
       { property: "og:site_name", content: "OdontoPrime" },
       { property: "og:url", content: `${SITE_URL}/` },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "OdontoPrime — Sorrisos que Transformam Vidas" },
+      { name: "twitter:title", content: "OdontoPrime — clínica odontológica fictícia" },
       { name: "twitter:image", content: OG_IMAGE },
     ],
     links: [
@@ -60,7 +59,7 @@ export const Route = createFileRoute("/")({
       { rel: "preload", as: "image", href: HERO_IMAGE, fetchPriority: "high" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Newsreader:opsz,wght@6..72,400&display=swap",
       },
       { rel: "stylesheet", href: "/odontoprime/css/style.css" },
     ],
@@ -122,9 +121,7 @@ function Index() {
         role="note"
         aria-label="Aviso de portfólio: clínica e dados fictícios"
       >
-        <span>
-          <span aria-hidden="true">🧪</span> Projeto de portfólio — dados fictícios
-        </span>
+        <span>Projeto de portfólio — dados fictícios</span>
         <button
           type="button"
           className="portfolio-notice__close"
@@ -141,277 +138,70 @@ function Index() {
 
 function buildBodyHtml(S: ReturnType<typeof renderSections>) {
   return `
-<!-- ============ NAVBAR ============ -->
 <header class="nav" id="nav">
-  <div class="container nav__inner">
-    <a class="brand" href="#top" aria-label="OdontoPrime — página inicial">
-      <span class="brand__mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5c-1.5-1.2-3-1.7-4.3-1.2C5.5 5 4.6 7.2 5 10c.4 2.8 1.3 5.4 2.2 7.4.6 1.3 1.2 2.1 1.9 2.1.9 0 1.3-1.1 1.6-2.6.2-1.1.5-1.9 1.3-1.9s1.1.8 1.3 1.9c.3 1.5.7 2.6 1.6 2.6.7 0 1.3-.8 1.9-2.1.9-2 1.8-4.6 2.2-7.4.4-2.8-.5-5-2.7-5.7-1.3-.5-2.8 0-4.3 1.2Z"/></svg>
-      </span>
-      <span class="brand__text">Odonto<span>Prime</span></span>
-    </a>
-
-    <nav class="nav__links" aria-label="Navegação principal">
-      <a href="#sobre">Sobre</a>
-      <a href="#especialidades">Especialidades</a>
-      <a href="#equipe">Equipe</a>
-      <a href="#depoimentos">Depoimentos</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-
-    <div class="nav__actions">
-      <a class="nav__phone" href="#contato-ficticio">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
-        ${PHONE_DISPLAY}
-      </a>
-      <a class="btn btn--dark btn--sm" href="#agendar">Agendar consulta</a>
-      <button class="nav__burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="wrap nav__inner">
+    <a class="brand" href="#top">OdontoPrime</a>
+    <nav class="nav__links" aria-label="Navegação principal"><a href="#especialidades">Tratamentos</a><a href="#sobre">A clínica</a><a href="#depoimentos">Avaliações</a><a href="#faq">Dúvidas</a><a href="#agendar">Contato</a></nav>
+    <button type="button" class="nav__burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
   </div>
-
-  <div class="nav__mobile" id="mobileMenu" hidden>
-    <a href="#sobre">Sobre</a>
-    <a href="#especialidades">Especialidades</a>
-    <a href="#equipe">Equipe</a>
-    <a href="#depoimentos">Depoimentos</a>
-    <a href="#faq">FAQ</a>
-    <a class="btn btn--dark" href="#agendar">Agendar consulta</a>
-  </div>
+  <nav class="nav__mobile wrap" id="mobileMenu" aria-label="Menu" hidden><a href="#especialidades">Tratamentos</a><a href="#sobre">A clínica</a><a href="#depoimentos">Avaliações</a><a href="#faq">Dúvidas</a><a href="#agendar">Contato</a></nav>
 </header>
-
 <main id="conteudo" tabindex="-1">
-
-<!-- ============ HERO ============ -->
-<section class="hero">
-  <div class="container hero__grid">
-    <div class="hero__copy">
-      <span class="pill"><span class="pill__star" aria-hidden="true">★</span> Clínica fictícia · portfólio</span>
-      <h1 class="hero__title">Sorrisos que <br /><span class="grad">Transformam</span> Vidas.</h1>
-      <p class="hero__lead">Cuidado odontológico de excelência com tecnologia de ponta, atendimento humanizado e resultados que superam expectativas.</p>
-
-      <div class="hero__cta">
-        <a class="btn btn--dark" href="#agendar">Agende sua avaliação <span class="btn__arrow" aria-hidden="true">→</span></a>
-        <a class="btn btn--ghost" href="#especialidades">Conheça nossos tratamentos</a>
-      </div>
-
-      <ul class="hero__stats">
-        <li><span class="ico" aria-hidden="true">★</span><div><strong>4.9</strong><small>nota fictícia</small></div></li>
-        <li><span class="ico" aria-hidden="true">👥</span><div><strong>+5.000</strong><small>Pacientes (fictício)</small></div></li>
-        <li><span class="ico" aria-hidden="true">🏆</span><div><strong>17 anos</strong><small>De experiência</small></div></li>
-        <li><span class="ico" aria-hidden="true">🔬</span><div><strong>100%</strong><small>Equipamentos digitais</small></div></li>
-      </ul>
-    </div>
-
-    <div class="hero__media">
-      <figure class="hero__photo">
-        <img src="${HERO_IMAGE}" alt="Foto ilustrativa de uma pessoa sorrindo" width="800" height="900" fetchpriority="high" decoding="async" />
-        <figcaption>
-          <span class="stars" role="img" aria-label="Nota 5 de 5"><span aria-hidden="true">★★★★★</span></span>
-          <p>"Mudou completamente minha autoestima."</p>
-          <small>— Depoimento ilustrativo</small>
-        </figcaption>
-      </figure>
-
-      <div class="floater floater--top">
-        <span class="floater__ico" aria-hidden="true">🛡️</span>
-        <div><strong>Projeto conceitual</strong><small>Sem registro real</small></div>
-      </div>
-      <div class="floater floater--bottom">
-        <span class="floater__ico" aria-hidden="true">🏅</span>
-        <div><strong>Desde 2009 (fictício)</strong><small>História criada para o projeto</small></div>
-      </div>
+<section class="wrap hero">
+  <div class="hero__copy">
+    <h1><span>Antes do tratamento, </span><span>uma conversa sobre ele.</span></h1>
+    <p>A OdontoPrime é uma clínica odontológica fictícia, criada como projeto de portfólio. Aqui você vê o que cada tratamento faz e o que pesa na indicação.</p>
+    <a class="btn" href="#especialidades">Ver tratamentos <span aria-hidden="true">↓</span></a>
+  </div>
+  <figure class="hero__photo">
+    <div class="frame"><img src="${HERO_IMAGE}" alt="Foto ilustrativa de uma pessoa sorrindo" width="800" height="900" fetchpriority="high" decoding="async" /></div>
+    <figcaption>Foto de banco de imagens. Não retrata paciente da clínica.</figcaption>
+  </figure>
+</section>
+<section class="wrap split" id="especialidades">
+  <header class="reveal reveal--side"><h2>Tratamentos</h2><p>Informação geral. A indicação para cada pessoa depende de exame com um dentista.</p></header>
+  <ul class="treats">${S.services}</ul>
+</section>
+<section class="band" id="sobre">
+  <div class="wrap about">
+    <figure class="reveal reveal--wipe">
+      <img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?w=900&h=700&fit=crop&auto=format" alt="Foto ilustrativa de um consultório" width="900" height="700" loading="lazy" />
+      <figcaption>Imagem ilustrativa; este consultório não é da OdontoPrime.</figcaption>
+    </figure>
+    <div class="reveal">
+      <h2>Uma clínica imaginada</h2>
+      <p>A proposta da marca é que o paciente entenda o que foi encontrado, quais são as opções e o que acontece se preferir esperar.</p>
+      <h3>Personagens do projeto</h3>
+      <ul class="team">${S.team}</ul>
     </div>
   </div>
 </section>
-
-<!-- ============ BENEFÍCIOS ============ -->
-<section class="section" id="beneficios">
-  <div class="container">
-    <header class="head reveal">
-      <span class="eyebrow">Por que nos escolher</span>
-      <h2>Cuidado além do consultório</h2>
-      <p>Nossa missão é oferecer a melhor experiência odontológica que você já teve.</p>
-    </header>
-
-    <div class="grid grid--3" id="benefitsGrid">${S.benefits}</div>
-  </div>
+<section class="wrap split" id="processo">
+  <header class="reveal reveal--side"><h2>A primeira consulta</h2><p>Como ela seria nesta proposta.</p></header>
+  <ol class="steps">${S.steps}</ol>
 </section>
-
-<!-- ============ SOBRE ============ -->
-<section class="section section--tint" id="sobre">
-  <div class="container">
-    <header class="head reveal">
-      <span class="eyebrow">Quem somos</span>
-      <h2>Uma clínica construída <br class="br-lg" />sobre uma história fictícia</h2>
-    </header>
-
-    <ul class="stats-row reveal">
-      <li><strong>+5.000</strong><small>Pacientes (fictício)</small></li>
-      <li><strong>17</strong><small>Anos de experiência</small></li>
-      <li><strong>4</strong><small>Personagens</small></li>
-      <li><strong>4.9<span aria-hidden="true">★</span></strong><small>Avaliação média</small></li>
-    </ul>
-
-    <div class="about reveal">
-      <figure class="about__img">
-        <img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?w=900&h=700&fit=crop&auto=format" alt="Interior moderno da clínica OdontoPrime" width="900" height="700" loading="lazy" />
-      </figure>
-      <div class="about__text">
-        <h3>Nossa história</h3>
-        <p>A OdontoPrime nasceu da convicção de que todo paciente merece um atendimento de alto padrão, com tecnologia, conforto e profissionais apaixonados pelo que fazem. Na história fictícia de 17 anos, construímos uma equipe multidisciplinar dedicada a oferecer o melhor da odontologia moderna.</p>
-        <dl class="about__list">
-          <div><dt>Missão</dt><dd>Proporcionar saúde bucal com excelência, tecnologia e humanização.</dd></div>
-          <div><dt>Visão</dt><dd>Ser referência nacional em odontologia de alto padrão até 2030.</dd></div>
-          <div><dt>Valores</dt><dd>Ética, inovação, empatia, qualidade e compromisso com resultados.</dd></div>
-        </dl>
-      </div>
-    </div>
-
-    <h3 class="timeline__title reveal">Nossa trajetória</h3>
-    <ol class="timeline" id="timeline">${S.timeline}</ol>
-  </div>
-</section>
-
-<!-- ============ ESPECIALIDADES ============ -->
-<section class="section" id="especialidades">
-  <div class="container">
-    <header class="head reveal">
-      <span class="eyebrow">Tratamentos</span>
-      <h2>Especialidades completas</h2>
-      <p>Da prevenção à reabilitação total, oferecemos todas as especialidades odontológicas em um único lugar.</p>
-    </header>
-
-    <div class="grid grid--4" id="servicesGrid">${S.services}</div>
-
-    <div class="tech reveal">
-      <figure class="tech__img">
-        <img src="https://images.unsplash.com/photo-1677026010083-78ec7f1b84ed?w=800&h=700&fit=crop&auto=format" alt="Resultado de tratamento odontológico premium na OdontoPrime" width="800" height="700" loading="lazy" />
-      </figure>
-      <div class="tech__body">
-        <span class="eyebrow">Tecnologia de ponta</span>
-        <h3>Tecnologia digital (cenário fictício)</h3>
-        <ul class="tags"><li>CAD/CAM</li><li>3D Scan</li><li>Laser</li></ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ DIFERENCIAIS ============ -->
-<section class="section section--dark" id="diferenciais">
-  <div class="container">
-    <header class="head head--light reveal">
-      <span class="eyebrow eyebrow--light">Nossos diferenciais</span>
-      <h2>Por que a OdontoPrime <br class="br-lg" />é diferente</h2>
-      <p>Investimos continuamente em tecnologia, treinamento e infraestrutura para que você receba o melhor atendimento possível.</p>
-    </header>
-
-    <div class="grid grid--3" id="featuresGrid">${S.features}</div>
-
-    <div class="center reveal"><a class="btn btn--gold" href="#agendar">Agendar avaliação gratuita <span class="btn__arrow" aria-hidden="true">→</span></a></div>
-  </div>
-</section>
-
-<!-- ============ PROCESSO ============ -->
-<section class="section" id="processo">
-  <div class="container">
-    <header class="head reveal">
-      <span class="eyebrow">Como funciona</span>
-      <h2>Do primeiro contato ao <br class="br-lg" />sorriso perfeito</h2>
-      <p>Um processo claro e transparente em 5 etapas, pensado para sua comodidade.</p>
-    </header>
-
-    <ol class="steps" id="steps">${S.steps}</ol>
-
-    <div class="center reveal"><a class="btn btn--dark" href="#agendar">Começar agora — avaliação gratuita <span class="btn__arrow" aria-hidden="true">→</span></a></div>
-  </div>
-</section>
-
-<!-- ============ DEPOIMENTOS ============ -->
-<section class="section section--tint" id="depoimentos">
-  <div class="container">
-    <header class="head reveal">
-      <span class="eyebrow">Depoimentos</span>
-      <h2>Exemplos de depoimentos</h2>
-      <p>Textos inventados, com fotos de banco de imagens.</p>
-    </header>
-
-    <div class="slider reveal" role="region" aria-roledescription="carousel" aria-label="Depoimentos de pacientes">
+<section class="reviews" id="depoimentos">
+  <div class="wrap">
+    <header class="reveal reveal--side"><h2>Avaliações demonstrativas</h2><p><strong>4.9</strong> de média fictícia. Depoimentos inventados, com fotos de banco de imagens.</p></header>
+    <div class="slider" role="region" aria-roledescription="carousel" aria-label="Depoimentos fictícios">
       <div class="slider__track" id="testimonials">${S.testimonials}</div>
       <div class="slider__nav">
-        <button class="circle-btn" id="tPrev" aria-label="Depoimento anterior">←</button>
+        <button type="button" class="arrow" id="tPrev" aria-label="Depoimento anterior">←</button>
         <div class="dots" id="tDots"></div>
-        <button class="circle-btn" id="tNext" aria-label="Próximo depoimento">→</button>
+        <button type="button" class="arrow" id="tNext" aria-label="Próximo depoimento">→</button>
       </div>
     </div>
   </div>
 </section>
-
-<!-- ============ ANTES E DEPOIS ============ -->
-<section class="section" id="resultados">
-  <div class="container">
-    <header class="head reveal">
-      <span class="eyebrow">Exemplo ilustrativo</span>
-      <h2>Antes e depois</h2>
-      <p>Arraste o divisor para ver a transformação. Fotos de banco de imagens: não são pacientes nem resultados de tratamento.</p>
-    </header>
-
-    <div class="grid grid--2" id="baGrid">${S.beforeAfter}</div>
-    <p class="disclaimer">* Resultados individuais podem variar. Imagens meramente ilustrativas.</p>
-  </div>
+<section class="wrap split" id="faq">
+  <header class="reveal reveal--side"><h2>Dúvidas</h2></header>
+  <div id="faqList">${S.faq}</div>
 </section>
-
-<!-- ============ EQUIPE ============ -->
-<section class="section section--tint" id="equipe">
-  <div class="container">
-    <header class="head reveal">
-      <span class="eyebrow">Nossa equipe</span>
-      <h2>Especialistas apaixonados <br class="br-lg" />pelo que fazem</h2>
-      <p>Personagens demonstrativos, com fotos de banco de imagens.</p>
-    </header>
-
-    <div class="grid grid--4" id="teamGrid">${S.team}</div>
-  </div>
-</section>
-
-<!-- ============ FAQ ============ -->
-<section class="section" id="faq">
-  <div class="container container--narrow">
-    <header class="head reveal">
-      <span class="eyebrow">Dúvidas frequentes</span>
-      <h2>Perguntas frequentes</h2>
-      <p>Respondemos as dúvidas mais comuns dos nossos pacientes.</p>
-    </header>
-
-    <div class="faq" id="faqList">${S.faq}</div>
-
-    <p class="faq__foot">Não encontrou sua resposta? <a href="#contato-ficticio">Fale conosco no WhatsApp</a></p>
-  </div>
-</section>
-
-<!-- ============ CTA + FORMULÁRIO ============ -->
-<section class="section section--dark" id="agendar">
-  <div class="container cta">
-    <div class="cta__copy reveal">
-      <span class="eyebrow eyebrow--light">Avaliação gratuita</span>
-      <h2>Seu sorriso dos sonhos <br class="br-lg" />começa com uma consulta</h2>
-      <p>Agende hoje sua avaliação gratuita e descubra como a OdontoPrime pode transformar seu sorriso. Sem compromisso, sem surpresas — apenas cuidado e excelência.</p>
-      <ul class="checks">
-        <li>Avaliação 100% gratuita</li>
-        <li>Sem fila de espera</li>
-        <li>Plano personalizado</li>
-        <li>Parcelamento disponível</li>
-      </ul>
-      <div class="cta__buttons">
-        <a class="btn btn--gold" href="#contato-ficticio">Agendar pelo WhatsApp</a>
-        <a class="btn btn--outline-light" href="#contato-ficticio">${PHONE_DISPLAY}</a>
-      </div>
-    </div>
-
-    <div class="card-form reveal reveal--delay">
-      <h3>Envie uma mensagem de teste</h3>
-      <p class="card-form__sub">Não agenda consultas. Use dados fictícios.</p>
+<section class="band" id="agendar">
+  <div class="wrap split">
+    <header class="reveal reveal--side"><h2>Contato de demonstração</h2><p>A clínica não existe. O formulário não agenda consultas; use dados fictícios.</p></header>
+    <div>
       <form id="contactForm" method="post" action="/api/contact" novalidate>
         <noscript><p class="form-note form-note--error">O envio do formulário precisa de JavaScript. Nada será enviado.</p></noscript>
         <div class="field">
@@ -431,73 +221,23 @@ function buildBodyHtml(S: ReturnType<typeof renderSections>) {
         </div>
         <div class="field">
           <label for="mensagem">Mensagem</label>
-          <textarea id="mensagem" name="mensagem" rows="4" maxlength="1000" placeholder="Conte-nos sobre o tratamento desejado"></textarea>
+          <textarea id="mensagem" name="mensagem" rows="4" maxlength="1000" placeholder="Escreva uma mensagem fictícia"></textarea>
         </div>
         <div class="hp" aria-hidden="true"><label for="website">Não preencha este campo</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
-        <button class="btn btn--gold btn--block" type="submit" disabled>Enviar solicitação</button>
+        <button class="btn btn--block" type="submit" disabled>Enviar solicitação</button>
         <p class="form-privacy">Projeto de portfólio: se a automação estiver configurada, os dados vão para Make.com → Google Sheets, apenas para teste. Em modo demonstração, nada é enviado nem salvo.</p>
         <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
       </form>
     </div>
   </div>
 </section>
-
 </main>
-
-<div id="contato-ficticio" class="ficticio" tabindex="-1">
-  <p><strong>Contato fictício.</strong> A OdontoPrime não existe: nenhuma ligação ou conversa será aberta.</p>
-  <a href="#top">Fechar</a>
-</div>
-
-<!-- ============ FOOTER ============ -->
-<footer class="footer">
-  <div class="container footer__grid">
-    <div class="footer__brand">
-      <a class="brand brand--light" href="#top">
-        <span class="brand__mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5c-1.5-1.2-3-1.7-4.3-1.2C5.5 5 4.6 7.2 5 10c.4 2.8 1.3 5.4 2.2 7.4.6 1.3 1.2 2.1 1.9 2.1.9 0 1.3-1.1 1.6-2.6.2-1.1.5-1.9 1.3-1.9s1.1.8 1.3 1.9c.3 1.5.7 2.6 1.6 2.6.7 0 1.3-.8 1.9-2.1.9-2 1.8-4.6 2.2-7.4.4-2.8-.5-5-2.7-5.7-1.3-.5-2.8 0-4.3 1.2Z"/></svg>
-        </span>
-        <span class="brand__text">Odonto<span>Prime</span></span>
-      </a>
-      <p>Odontologia de alto padrão com tecnologia digital e atendimento humanizado desde 2009.</p>
-      <p class="footer__cro">Clínica fictícia: pessoas, registros, depoimentos e números são inventados.</p>
-    </div>
-
-    <nav class="footer__col" aria-label="Institucional">
-      <h3>Clínica</h3>
-      <a href="#sobre">Sobre nós</a>
-      <a href="#equipe">Equipe</a>
-      <a href="#diferenciais">Diferenciais</a>
-      <a href="#processo">Como funciona</a>
-    </nav>
-
-    <nav class="footer__col" aria-label="Tratamentos">
-      <h3>Tratamentos</h3>
-      <a href="#especialidades">Implantes</a>
-      <a href="#especialidades">Ortodontia</a>
-      <a href="#especialidades">Clareamento</a>
-      <a href="#especialidades">Lentes de contato</a>
-    </nav>
-
-    <div class="footer__col">
-      <h3>Contato</h3>
-      <a href="#contato-ficticio">${PHONE_DISPLAY}</a>
-      <a href="#contato-ficticio">WhatsApp</a>
-      <a href="#contato-ficticio">contato@odontoprime.example</a>
-      <address>Endereço fictício — São Paulo/SP</address>
-    </div>
-  </div>
-
-  <div class="container footer__bottom">
-    <small>© 2026 OdontoPrime. Projeto conceitual.</small>
-    <small>Sem atendimento real</small>
-  </div>
+<footer class="wrap footer">
+  <a class="brand" href="#top">OdontoPrime</a>
+  <p>Projeto conceitual de portfólio. Pessoas, depoimentos e números são fictícios. Sem atendimento real.</p>
+  <small>© 2026</small>
 </footer>
-
-<a class="whats" href="#contato-ficticio" aria-label="WhatsApp (contato fictício)">
-  <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.6 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.2-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l.9 2.2c.1.2.1.4 0 .6l-.4.6-.3.3c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l.9-1c.2-.2.4-.2.6-.1l2.1 1c.3.1.5.2.5.4.1.1.1.7-.1 1.4Z"/></svg>
-</a>
-
+<a class="totop" id="totop" href="#top" aria-label="Voltar ao topo">↑</a>
 `;
 }
 
